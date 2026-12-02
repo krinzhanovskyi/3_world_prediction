@@ -1,3 +1,4 @@
+import { explainGrowth } from "./insight.js";
 import { createGlobe } from "./globe.js";
 import { drawChart, drawTable } from "./chart.js";
 const $ = (id) => document.getElementById(id);
@@ -169,6 +170,9 @@ function renderForecast() {
     info.push("Das Szenario endet in der Vergangenheit.");
   if (years === 10 && latest)
     info.push("Langfristszenario mit hoher Unsicherheit.");
+  const insight = explainGrowth(summary?.series.gdpGrowth, scenario);
+  $("insight-text").textContent = insight;
+  $("insight").hidden = !insight;
   $("quality").textContent = info.join(" ");
   $("band-legend").hidden = !points.some((p) => p.low !== null);
   if (summary) drawChart($("chart"), summary.series.gdpGrowth, scenario);
