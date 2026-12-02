@@ -1,0 +1,25 @@
+# Kartendaten und Satellitenbilder
+
+Die Bilder liegen in equirektangulärer Projektion vor. Links beginnt die Weltkarte bei 180° West. Norden liegt oben. Die beiden Texturen wurden für den Globus auf 2048 × 1024 Pixel verkleinert.
+
+## Nacht
+
+NASA Earth Observatory, **Black Marble 2016**. Bildbearbeitung Joshua Stevens, Datengrundlage Suomi NPP VIIRS und Miguel Román (NASA Goddard Space Flight Center). Das zusammengesetzte Satellitenbild zeigt die Verteilung nächtlicher Lichter im Jahr 2016. Die Statistik der Weltbank hat für jede Kennzahl ein eigenes Beobachtungsjahr.
+
+- [NASA-Katalog](https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps/)
+- [Originalbild](https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/144000/144898/BlackMarble_2016_01deg.jpg)
+
+## Tag
+
+**Blue Marble: Next Generation**, Juli 2004, mit Topografie und Bathymetrie. Bildnachweis Reto Stöckli, NASA Earth Observatory. NASA Visible Earth, Datensatz 73751.
+
+- [NASA Visible Earth, Datensatz 73751](https://visibleearth.nasa.gov/images/73751/july-blue-marble-next-generation-w-topography-and-bathymetry)
+- [Verwendete Kopie der ursprünglichen JPEG-Datei](https://raw.githubusercontent.com/rance1230/earth-wind-globe/main/public/assets/earth/blue-marble-5400x2700.jpg)
+- [NASA-Richtlinien zur Nutzung der Bilder](https://www.nasa.gov/nasa-brand-center/images-and-media/)
+
+## Grenzen
+
+Natural Earth, Admin 0 Countries, Massstab 1:50 Mio., Public Domain. Vereinfachte Geometrie (Toleranz 0,11°), Koordinaten auf drei Dezimalstellen gerundet. Die Umrisse dienen der Orientierung auf dem Globus. Bei kleinen Inselstaaten empfiehlt sich zusätzlich ein Punktmarker.
+
+- [Natural-Earth-Quelldaten](https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_50m_admin_0_countries.geojson)
+- [Nutzungsbedingungen](https://www.naturalearthdata.com/about/terms-of-use/)

@@ -1,17 +1,19 @@
 {
-  "name": "world-growth",
+  "name": "nocterra-world-growth",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "node server/server.js"
-  },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "private": true,
   "type": "module",
+  "description": "Ein interaktiver Wirtschaftsatlas für 45 Länder.",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node server/server.js",
+    "test": "node --test",
+    "dev": "node server/server.js"
+  },
   "dependencies": {
-    "express": "^5.3.0"
+    "express": "5.1.0",
+    "three": "0.180.0"
   }
 }

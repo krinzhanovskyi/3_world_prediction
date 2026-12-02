@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="de-CH" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#101820" />
+    <title>Nocterra · Wirtschaftsatlas</title>
+    <link rel="icon" href="/assets/brand.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body>
+    <header class="mast">
+      <div class="bar wrap">
+        <a href="#atlas" class="brand"
+          ><img
+            src="/assets/brand.svg"
+            width="35"
+            height="35"
+            alt=""
+          />Nocterra</a
+        >
+        <nav aria-label="Hauptnavigation">
+          <a href="#atlas" class="active">Atlas</a
+          ><a href="#prognose">Prognose</a
+          ><button class="plain" data-method>Methodik</button>
+        </nav>
+        <button class="theme" id="theme" type="button">
+          <span class="icon" data-icon="sun"></span
+          ><span id="theme-label">Tagansicht</span>
+        </button>
+      </div>
+    </header>
+    <main id="atlas" class="wrap">
+      <div class="intro">
+        <div>
+          <p class="eyebrow">
+            <span class="shortline"></span> Globaler Datenatlas
+          </p>
+          <h1>Wirtschaftsatlas<span class="cyan">.</span></h1>
+          <p class="sub">
+            Wirtschaftswachstum, Bevölkerung und Infrastruktur im
+            Ländervergleich.
+          </p>
+        </div>
+        <div class="coverage">
+          <strong>45</strong><span>untersuchte<br />Länder</span>
+        </div>
+      </div>
+      <div class="atlas-layout">
+        <section class="globe-panel panel" aria-label="Interaktive Weltkarte">
+          <div class="globe-head">
+            <span class="kicker"><span class="signal"></span> Weltansicht</span
+            ><span class="carto" id="map-mode">NACHT</span>
+          </div>
+          <div
+            id="map"
+            tabindex="0"
+            aria-label="Globus drehen mit Pfeiltasten, zoomen mit Plus und Minus"
+          >
+            <canvas id="earth" aria-label="Weltkugel mit Ländergrenzen"></canvas
+            ><canvas
+              id="flat"
+              hidden
+              aria-label="Weltkarte mit ausgewähltem Land"
+            ></canvas>
+          </div>
+          <div class="geo-stamp">
+            <span id="code-stamp">AGO</span
+            ><span id="coordinates">12.3° S · 17.5° E</span>
+          </div>
+          <div class="map-tools">
+            <button
+              id="spin"
+              title="Rotation pausieren"
+              aria-label="Rotation pausieren"
+            >
+              <span data-icon="pause"></span></button
+            ><button id="zoomin" title="Vergrössern" aria-label="Vergrössern">
+              +</button
+            ><button id="zoomout" title="Verkleinern" aria-label="Verkleinern">
+              −
+            </button>
+          </div>
+        </section>
+        <aside class="explorer panel">
+          <label class="kicker" for="search">Ländersuche</label>
+          <div class="search-wrap">
+            <div class="search-box">
+              <span data-icon="search"></span
+              ><input
+                id="search"
+                type="search"
+                placeholder="Land oder ISO-Code suchen"
+                autocomplete="off"
+                role="combobox"
+                aria-autocomplete="list"
+                aria-expanded="false"
+                aria-controls="matches"
+              /><kbd>/</kbd>
+            </div>
+            <ul id="matches" role="listbox" hidden></ul>
+          </div>
+          <div class="country-head">
+            <div>
+              <div class="region" id="region">Afrika</div>
+              <h2 id="country">Angola</h2>
+            </div>
+            <span class="iso" id="iso">AGO</span>
+          </div>
+          <dl id="stats" class="stats" aria-live="polite"></dl>
+          <div class="data-foot">
+            <span id="vintage">Daten werden geladen …</span
+            ><button
+              id="refresh"
+              title="Daten aktualisieren"
+              aria-label="Daten aktualisieren"
+            >
+              <span data-icon="refresh"></span>
+            </button>
+          </div>
+          <p id="notice" role="status"></p>
+        </aside>
+      </div>
+      <section id="prognose" class="forecast panel">
+        <div class="forecast-top">
+          <div>
+            <p class="kicker accent">Prognose</p>
+            <h2>Reales BIP-Wachstum</h2>
+          </div>
+          <div class="horizon-control">
+            <span>Zeithorizont</span>
+            <div id="horizons" role="group" aria-label="Prognosezeitraum">
+              <button data-years="1">1 Jahr</button
+              ><button data-years="3" aria-pressed="true">3 Jahre</button
+              ><button data-years="5">5 Jahre</button
+              ><button data-years="10">10 Jahre</button>
+            </div>
+          </div>
+        </div>
+        <div class="forecast-grid">
+          <div class="chart-part">
+            <div class="legend">
+              <span><i></i>Beobachtet</span
+              ><span><i class="dashed"></i>Prognose</span
+              ><span id="band-legend"><i class="band"></i>Fehlerspanne</span>
+            </div>
+            <div id="chart"></div>
+          </div>
+          <div class="projection" aria-live="polite">
+            <span class="kicker" id="target">Szenario</span
+            ><strong id="prediction">–</strong>
+            <div id="model"></div>
+            <div id="quality"></div>
+            <button class="method-link" data-method>
+              Wie wird das berechnet?
+            </button>
+          </div>
+        </div>
+        <details id="table-details">
+          <summary>Jahreswerte anzeigen</summary>
+          <div class="table-scroll" id="table"></div>
+        </details>
+      </section>
+      <footer>
+        <span>Nocterra · Wirtschaftsatlas</span>
+        <div>
+          <a
+            href="https://databank.worldbank.org/source/world-development-indicators"
+            target="_blank"
+            rel="noreferrer"
+            >Daten: Weltbank</a
+          ><button class="plain" data-method>Quellen und Methodik</button>
+        </div>
+      </footer>
+    </main>
+    <dialog id="method">
+      <div class="dialog-head">
+        <span class="kicker accent">Nocterra</span
+        ><button id="close" aria-label="Schliessen">×</button>
+      </div>
+      <h2>Quellen und Methodik</h2>
+      <h3>Beobachtete Werte</h3>
+      <p>
+        Die Kennzahlen stammen aus den World Development Indicators der
+        Weltbank. Jede Kennzahl trägt ihr Beobachtungsjahr. Der Datenstand
+        bezeichnet die Ausgabe der Quelle. Über den runden Pfeil kannst du nach
+        neuen Werten suchen. Geprüfte Daten bleiben 24 Stunden im Cache.
+      </p>
+      <h3>Prognose des jährlichen Wachstums</h3>
+      <p>
+        Das Modell verwendet die letzte lückenlose Folge von mindestens acht
+        Wachstumsraten. Es vergleicht den letzten Wert, das Fünfjahresmittel und
+        ein trainiertes autoregressives Modell. Für jeden Zeithorizont
+        entscheidet der mittlere absolute Fehler bei früheren Prognosen. Bei
+        kurzen Reihen verwendet der Atlas das Fünfjahresmittel.
+      </p>
+      <h3>Wie genau ist die Schätzung?</h3>
+      <p>
+        Der Rücktest prüft bis zu fünf spätere Prognoseziele, die bei der
+        Modellwahl unbekannt waren. Der Fehler wird in Prozentpunkten angegeben.
+        Die Schattierung zeigt das 80. Perzentil früherer absoluter Fehler, wenn
+        mindestens fünf Vergleiche vorliegen. Diese Spanne veranschaulicht
+        historische Fehler. Künftige Krisen können ausserhalb der Spanne liegen.
+      </p>
+      <h3>Zeitbezug und Kartenbild</h3>
+      <p>
+        Der Horizont beginnt beim letzten beobachteten Wachstumswert. Bei alten
+        Reihen kann das Zieljahr bereits vergangen sein. Der Globus dient der
+        geografischen Orientierung. Nachtlichter veranschaulichen Siedlungen.
+        Die Stromversorgung findest du als separate Kennzahl in der Länderkarte.
+      </p>
+      <p>
+        <a
+          href="https://databank.worldbank.org/source/world-development-indicators"
+          target="_blank"
+          rel="noreferrer"
+          >World Development Indicators</a
+        >
+        ·
+        <a href="/assets/geo/SOURCES.txt" target="_blank" rel="noreferrer"
+          >Kartenquellen</a
+        >
+      </p>
+    </dialog>
+    <script type="module" src="/js/app.js"></script>
+  </body>
+</html>
